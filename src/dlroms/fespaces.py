@@ -162,13 +162,14 @@ def bedges(mesh):
     Output
         (numpy.ndarray, numpy.ndarray) two arrays, a and b, of shape (M, 2), where M is the number of boundary edges in the mesh. The kth edge has vertices a[k] and b[k].
     """
-    circuits = boundary_paths(mesh)
-    a = []
-    b = []
-    for c in circuits:
-        a += list(c[:-2])
-        b += list(c[1:-1])
-    return numpy.array(a), numpy.array(b)
+    bindex = fe.boundary(mesh)
+    cells = mesh.cells().astype("int32")
+    cells[np.abs(cells.reshape(-1, 3, 1) - bindex.reshape(1, 1, -1)).min(axis = -1)!=0] = -1
+    cells = cells[cells.prod(axis = -1)<=0]
+    bedgesi = cells[cells.max(axis = -1)>=0]
+    bedgesi = bedgesi[:, :-1]
+    bedgesi = bedgesi[bedgesi.min(axis = -1)>=0]
+    return mesh.coordinates()[bedgesi[:, 0]], mesh.coordinates()[bedgesi[:, 1]]
 
 def dist2AB(p, a, b):
     """Distances between a point p and a collection of segments having vertices (a_i, b_i). Assumes a 2D geometry.
@@ -191,13 +192,17 @@ def dist2boundary(p, mesh):
     """Distance of a point from the boundary of the mesh. Assumes 2D geometry. Suboptimal if used for repeated queries on different p.
     
     Input
-        p       (numpy.ndarray)      2D array with the coordinates of the point
+        p       (numpy.ndarray)      1D array with the coordinates of the point
         mesh    (dolfin.cpp.Mesh)    mesh to be considered
 
     Output
         (float) distance between p and the domain boundary.
     """
-    return dist2AB(p, *bedges(mesh)).min()
+    be = bedges(mesh)
+    if(len(p.shape)==1):
+        return dist2AB(p, *be).min()
+    else:
+        return np.array([dist2AB(pj, *be).min() for pj in p]) 
     
 def closest(mesh, x):
     """Given a mesh and a point, returns the closest mesh vertix to that point.
