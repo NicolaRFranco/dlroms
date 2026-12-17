@@ -125,7 +125,7 @@ def boundary(mesh = None, V = None):
     return indexes if(not (V is None)) else dolfin.cpp.fem.dof_to_vertex_map(space)[indexes]
 
 def boundary_paths(mesh):
-    """Mesh vertices that trace the boundary of the domain, collected by connected components.
+    """Mesh vertices that trace the boundary of the domain, collected by connected components. DEPRECATED.
     
     Input
         mesh    (dolfin.cpp.Mesh)    mesh to be considered
