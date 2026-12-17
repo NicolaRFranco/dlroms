@@ -202,7 +202,7 @@ def dist2boundary(p, mesh):
     if(len(p.shape)==1):
         return dist2AB(p, *be).min()
     else:
-        return np.array([dist2AB(pj, *be).min() for pj in p]) 
+        return numpy.array([dist2AB(pj, *be).min() for pj in p]) 
     
 def closest(mesh, x):
     """Given a mesh and a point, returns the closest mesh vertix to that point.
