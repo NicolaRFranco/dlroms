@@ -164,7 +164,7 @@ def bedges(mesh):
     """
     bindex = boundary(mesh)
     cells = mesh.cells().astype("int32")
-    cells[np.abs(cells.reshape(-1, 3, 1) - bindex.reshape(1, 1, -1)).min(axis = -1)!=0] = -1
+    cells[numpy.abs(cells.reshape(-1, 3, 1) - bindex.reshape(1, 1, -1)).min(axis = -1)!=0] = -1
     cells = cells[cells.prod(axis = -1)<=0]
     bedgesi = cells[cells.max(axis = -1)>=0]
     bedgesi = bedgesi[:, :-1]
