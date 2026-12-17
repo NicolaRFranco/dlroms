@@ -166,8 +166,8 @@ def bedges(mesh):
     a = []
     b = []
     for c in circuits:
-        a += list(c[:-1])
-        b += list(c[1:])
+        a += list(c[:-2])
+        b += list(c[1:-1])
     return numpy.array(a), numpy.array(b)
 
 def dist2AB(p, a, b):
