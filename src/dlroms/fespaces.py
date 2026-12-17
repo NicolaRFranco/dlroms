@@ -162,7 +162,7 @@ def bedges(mesh):
     Output
         (numpy.ndarray, numpy.ndarray) two arrays, a and b, of shape (M, 2), where M is the number of boundary edges in the mesh. The kth edge has vertices a[k] and b[k].
     """
-    bindex = fe.boundary(mesh)
+    bindex = boundary(mesh)
     cells = mesh.cells().astype("int32")
     cells[np.abs(cells.reshape(-1, 3, 1) - bindex.reshape(1, 1, -1)).min(axis = -1)!=0] = -1
     cells = cells[cells.prod(axis = -1)<=0]
